@@ -4,170 +4,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>B.Tech Semester Result Analysis</title>
+    <title>Student Result Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="layout">
-
     <aside class="sidebar">
-        <div class="brand">Campus<span>Track</span></div>
-        <p class="menu-title">MAIN MENU</p>
-        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
-        <a href="#results" class="nav-link">▤ Semester Results</a>
-        <a href="#add-subject" class="nav-link">＋ Add Subject</a>
-        <div class="sidebar-bottom">B.Tech Academic Portal<br><small>Student Result Analysis</small></div>
+        <h2>CampusTrack</h2>
+        <p>Result Management</p>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('students')">Students</button>
+        <button onclick="showSection('addStudent')">Add Student</button>
+        <button onclick="showSection('results')">Semester Results</button>
     </aside>
 
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">ACADEMIC PERFORMANCE</p>
-                <h1>Semester Result Analysis</h1>
-                <p class="subtitle">Track your academic progress semester by semester.</p>
-            </div>
-            <div class="profile">
-                <div class="avatar">PM</div>
-                <div>
-                    <strong>Prasanna Maradana</strong>
-                    <small>B.Tech Information Technology</small>
-                </div>
-            </div>
+    <main class="main">
+        <header>
+            <h1>Student Result Management System</h1>
+            <p>Manage student academic performance</p>
         </header>
 
-        <section class="student-banner" id="dashboard">
-            <div>
-                <p class="banner-label">STUDENT PROFILE</p>
-                <h2>Prasanna Maradana</h2>
-                <p>Roll No: 24IT001 &nbsp; | &nbsp; Branch: Information Technology</p>
-                <p>Academic Year: 2024–2028 &nbsp; | &nbsp; Current Year: 3rd Year</p>
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <div class="cards">
+                <div class="card"><h3>Total Students</h3><h2 id="totalStudents">0</h2></div>
+                <div class="card"><h3>Average CGPA</h3><h2 id="averageCGPA">0.00</h2></div>
             </div>
-            <div class="year-tag">B.TECH · IT</div>
+            <h3>Student Overview</h3>
+            <div id="dashboardStudents"></div>
         </section>
 
-        <section class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon blue">◎</div>
-                <p>Overall CGPA</p>
-                <h2 id="cgpa">0.00</h2>
-                <small>Based on completed semesters</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon purple">▤</div>
-                <p>Completed Semesters</p>
-                <h2 id="completedSemesters">0 / 8</h2>
-                <small>Academic progress</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon green">✓</div>
-                <p>Subjects Passed</p>
-                <h2 id="passedSubjects">0</h2>
-                <small>Across completed semesters</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon orange">!</div>
-                <p>Active Backlogs</p>
-                <h2 id="backlogs">0</h2>
-                <small>Subjects requiring attention</small>
-            </div>
+        <section id="students" class="section hidden">
+            <h2>Student Details</h2>
+            <button onclick="showSection('addStudent')">+ Add Student</button>
+            <div id="studentList"></div>
         </section>
 
-        <section class="panel" id="results">
-            <div class="section-heading">
-                <div>
-                    <h2>Semester Results</h2>
-                    <p>Select a semester to view subject-wise performance.</p>
-                </div>
-                <select id="semesterSelect" aria-label="Select semester">
-                    <option value="1">Semester 1</option>
-                    <option value="2">Semester 2</option>
-                    <option value="3">Semester 3</option>
-                    <option value="4">Semester 4</option>
-                    <option value="5">Semester 5</option>
-                    <option value="6">Semester 6</option>
-                    <option value="7">Semester 7</option>
-                    <option value="8">Semester 8</option>
-                </select>
+        <section id="addStudent" class="section hidden">
+            <h2>Add New Student</h2>
+            <form id="studentForm">
+                <input id="studentName" placeholder="Student Name" required>
+                <input id="rollNumber" placeholder="Roll Number" required>
+                <input id="branch" placeholder="Branch" required>
+                <input id="year" placeholder="Academic Year (e.g. 2024-2028)" required>
+                <input id="email" type="email" placeholder="Email Address">
+                <button type="submit">Save Student</button>
+            </form>
+        </section>
+
+        <section id="results" class="section hidden">
+            <h2>Semester Results</h2>
+            <select id="studentSelect">
+                <option value="">Select Student</option>
+            </select>
+            <select id="semesterSelect">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+            </select>
+
+            <div class="cards">
+                <div class="card"><h3>SGPA</h3><h2 id="sgpa">0.00</h2></div>
+                <div class="card"><h3>CGPA</h3><h2 id="cgpa">0.00</h2></div>
+                <div class="card"><h3>Backlogs</h3><h2 id="backlogs">0</h2></div>
             </div>
 
-            <div class="semester-summary">
-                <div>
-                    <span>SGPA</span>
-                    <strong id="sgpa">0.00</strong>
-                </div>
-                <div>
-                    <span>Total Credits</span>
-                    <strong id="totalCredits">0</strong>
-                </div>
-                <div>
-                    <span>Subjects</span>
-                    <strong id="subjectCount">0</strong>
-                </div>
-                <div>
-                    <span>Result Status</span>
-                    <strong id="semesterStatus">Pending</strong>
-                </div>
-            </div>
+            <h3>Add Subject Result</h3>
+            <form id="subjectForm">
+                <input id="subjectCode" placeholder="Subject Code" required>
+                <input id="subjectName" placeholder="Subject Name" required>
+                <input id="credits" type="number" min="1" max="10" placeholder="Credits" required>
+                <input id="gradePoint" type="number" min="0" max="10" placeholder="Grade Point" required>
+                <button type="submit">Add Result</button>
+            </form>
 
-            <div class="table-wrapper">
+            <h3>Subject Results</h3>
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>SUBJECT CODE</th>
-                            <th>SUBJECT NAME</th>
-                            <th>CREDITS</th>
-                            <th>GRADE POINT</th>
-                            <th>GRADE</th>
-                            <th>RESULT</th>
-                            <th>ACTION</th>
+                            <th>Code</th><th>Subject</th><th>Credits</th>
+                            <th>Points</th><th>Grade</th><th>Result</th><th>Action</th>
                         </tr>
                     </thead>
                     <tbody id="resultTable"></tbody>
                 </table>
             </div>
-            <p class="note">Sample academic data for demonstration. Replace it with your actual university results.</p>
         </section>
-
-        <section class="panel" id="add-subject">
-            <div class="section-heading">
-                <div>
-                    <h2>Add Subject Result</h2>
-                    <p>Add a subject to the currently selected semester.</p>
-                </div>
-            </div>
-
-            <form id="subjectForm">
-                <div class="form-grid">
-                    <div class="field">
-                        <label for="subjectCode">Subject Code</label>
-                        <input id="subjectCode" type="text" placeholder="e.g. IT301" required>
-                    </div>
-                    <div class="field">
-                        <label for="subjectName">Subject Name</label>
-                        <input id="subjectName" type="text" placeholder="Enter subject name" required>
-                    </div>
-                    <div class="field">
-                        <label for="credits">Credits</label>
-                        <input id="credits" type="number" min="1" max="10" step="0.5" placeholder="e.g. 3" required>
-                    </div>
-                    <div class="field">
-                        <label for="gradePoint">Grade Point (0–10)</label>
-                        <input id="gradePoint" type="number" min="0" max="10" step="1" placeholder="e.g. 8" required>
-                    </div>
-                </div>
-                <button class="primary-btn" type="submit">＋ Add Subject Result</button>
-            </form>
-        </section>
-
-        <footer>
-            B.Tech Semester Result Analysis System · Academic Demo Project
-        </footer>
-
     </main>
-</div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
